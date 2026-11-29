@@ -16,7 +16,7 @@ const year = new Date().getFullYear()
 
   <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4 md:px-10">
     <RouterLink :to="{ name: 'home' }" class="flex items-center gap-3 text-lg font-semibold">
-      <HouseMark class="h-8 w-8" />
+      <HouseMark class="h-9 w-9" />
       Familie Wiedenbrueg
     </RouterLink>
     <AudioPlayer />

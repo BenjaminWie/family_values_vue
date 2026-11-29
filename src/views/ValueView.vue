@@ -40,8 +40,8 @@ watchEffect(() => {
         <img
           :src="value.image"
           alt=""
-          width="1024"
-          height="1024"
+          width="1200"
+          height="1200"
           class="aspect-square w-full max-w-md justify-self-end rounded-[2rem] object-cover"
         />
       </div>
