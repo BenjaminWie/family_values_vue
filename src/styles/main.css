@@ -10,10 +10,10 @@
   --color-line: #1b132026;
 
   /* One colour per value. Together they form the family's four stripes. */
-  --color-blue: #2447d6;
-  --color-coral: #ff6f4f;
-  --color-moss: #4e5a1f;
-  --color-lilac: #c9aeff;
+  --color-blue: #294ae1;
+  --color-coral: #fc6f42;
+  --color-moss: #66651a;
+  --color-lilac: #d9bafc;
 }
 
 @layer base {
