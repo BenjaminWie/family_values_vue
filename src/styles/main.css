@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, serif;
+
+  --color-paper: #f5f2fa;
+  --color-ink: #1b1320;
+  --color-muted: #5d5468;
+  --color-line: #1b132026;
+
+  /* One colour per value. Together they form the family's four stripes. */
+  --color-blue: #2447d6;
+  --color-coral: #ff6f4f;
+  --color-moss: #4e5a1f;
+  --color-lilac: #c9aeff;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  [data-tone='blue'] {
+    --tone: var(--color-blue);
+    --on-tone: #ffffff;
+  }
+  [data-tone='coral'] {
+    --tone: var(--color-coral);
+    --on-tone: var(--color-ink);
+  }
+  [data-tone='moss'] {
+    --tone: var(--color-moss);
+    --on-tone: #f6f8e6;
+  }
+  [data-tone='lilac'] {
+    --tone: var(--color-lilac);
+    --on-tone: var(--color-ink);
+  }
+
+  .tone-surface {
+    background: var(--tone);
+    color: var(--on-tone);
+  }
+
+  /* The value's name, set as wide as the screen allows. */
+  .value-word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    /* "Selbstwirksam", the widest name, measures 4.76em: size it to span the band. */
+    font-size: min(calc((100vw - 2.5rem) / 4.95), 20rem);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    text-wrap: nowrap;
+  }
+
+  @media (width >= 48rem) {
+    .value-word {
+      font-size: min(calc((100vw - 5rem) / 4.95), 20rem);
+    }
+  }
+
+  .value-word.value-word--compact {
+    font-size: clamp(2rem, 6vw, 5rem);
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stripe-in {
+    animation: stripe-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .stripe-in:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .stripe-in:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .stripe-in:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  @keyframes stripe-in {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem);
+    }
+  }
+}
