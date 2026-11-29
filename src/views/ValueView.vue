@@ -22,14 +22,15 @@ watchEffect(() => {
 
 <template>
   <article>
-    <header
-      :data-tone="value.tone"
-      class="tone-surface overflow-hidden px-5 pb-10 pt-6 md:px-10 md:pb-14"
-    >
+    <header :data-tone="value.tone" class="band tone-surface overflow-hidden pb-10 pt-6 md:pb-14">
       <RouterLink :to="{ name: 'home' }" class="text-link">
         <span aria-hidden="true">←</span> Alle Werte
       </RouterLink>
-      <h1 class="value-word mt-8">{{ value.name }}</h1>
+      <p class="eyebrow mt-8">
+        <template v-if="value.reach">{{ value.reach }} · </template>{{ value.stage }}
+        <span class="opacity-80"> — {{ value.lead }}</span>
+      </p>
+      <h1 class="value-word mt-4">{{ value.name }}</h1>
       <div class="mt-8 grid items-end gap-8 md:mt-12 md:grid-cols-[3fr_2fr]">
         <figure>
           <blockquote class="max-w-[30ch] font-serif text-3xl italic leading-tight md:text-5xl">

@@ -64,6 +64,16 @@ export interface Story {
 export interface FamilyValue {
   slug: string
   tone: Tone
+  /**
+   * The values build on each other: start with yourself (1), then with the
+   * people around you (2), then reach into the world (3). Gratitude is the
+   * ground all three stand on (reach 0).
+   */
+  reach: 0 | 1 | 2 | 3
+  /** Where this value sits on that path, e.g. "Ich". */
+  stage: string
+  /** One sentence on what the stage means. */
+  lead: string
   name: string
   quote: string
   author: string
@@ -76,6 +86,9 @@ export const values: FamilyValue[] = [
   {
     slug: 'selbstwirksam',
     tone: 'blue',
+    reach: 1,
+    stage: 'Ich',
+    lead: 'Es beginnt bei dir selbst.',
     name: 'Selbstwirksam',
     quote:
       'Jeder Mensch ist der Architekt seiner eigenen Zukunft. Nur wer an sich glaubt, kann Berge versetzen.',
@@ -145,6 +158,9 @@ export const values: FamilyValue[] = [
   {
     slug: 'gemeinsam',
     tone: 'coral',
+    reach: 2,
+    stage: 'Wir',
+    lead: 'Mit Familie, Freunden und Kollegen.',
     name: 'Gemeinsam',
     quote:
       'Einheit ist Stärke… wenn es Teamwork und Zusammenarbeit gibt, können wunderbare Dinge erreicht werden.',
@@ -215,6 +231,9 @@ export const values: FamilyValue[] = [
   {
     slug: 'verantwortlich',
     tone: 'moss',
+    reach: 3,
+    stage: 'Die Welt',
+    lead: 'Wie weit unser Handeln reicht.',
     name: 'Verantwortlich',
     quote:
       'Unser Ziel muss es sein, das Leben auf dieser Erde zu bewahren und zu verbessern, und das erfordert eine Verantwortung von jedem von uns.',
@@ -285,6 +304,9 @@ export const values: FamilyValue[] = [
   {
     slug: 'dankbar',
     tone: 'lilac',
+    reach: 0,
+    stage: 'Das Fundament',
+    lead: 'Alles gründet auf Dankbarkeit.',
     name: 'Dankbar',
     quote:
       'Dankbarkeit ist nicht nur die größte aller Tugenden, sondern auch die Mutter aller anderen.',

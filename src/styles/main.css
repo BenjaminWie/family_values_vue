@@ -64,22 +64,42 @@
     color: var(--on-tone);
   }
 
-  /* The value's name, set as wide as the screen allows. */
+  /*
+   * A stripe. The three steps grow wider as their reach grows; the foundation
+   * and the detail-page header span the full width.
+   */
+  .band {
+    --gutter: 1.25rem;
+    container-type: inline-size;
+    padding-inline: var(--gutter);
+  }
+  .band[data-reach='1'] {
+    width: 86%;
+  }
+  .band[data-reach='2'] {
+    width: 93%;
+  }
+  @media (width >= 48rem) {
+    .band {
+      --gutter: 2.5rem;
+    }
+    .band[data-reach='1'] {
+      width: 66%;
+    }
+    .band[data-reach='2'] {
+      width: 83%;
+    }
+  }
+
+  /* The value's name. "Selbstwirksam", the widest, measures 4.76em: size it to span its band. */
   .value-word {
     font-family: var(--font-display);
     font-weight: 800;
     font-stretch: 75%;
-    /* "Selbstwirksam", the widest name, measures 4.76em: size it to span the band. */
-    font-size: min(calc((100vw - 2.5rem) / 4.95), 20rem);
+    font-size: min(calc((100cqw - 2 * var(--gutter)) / 4.95), 20rem);
     line-height: 0.86;
     letter-spacing: -0.02em;
     text-wrap: nowrap;
-  }
-
-  @media (width >= 48rem) {
-    .value-word {
-      font-size: min(calc((100vw - 5rem) / 4.95), 20rem);
-    }
   }
 
   .value-word.value-word--compact {

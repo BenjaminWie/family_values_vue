@@ -12,6 +12,11 @@ describe('values content', () => {
     ])
   })
 
+  it('orders the values as a path from self to world, resting on gratitude', () => {
+    expect(values.map((value) => value.reach)).toEqual([1, 2, 3, 0])
+    expect(values.map((value) => value.stage)).toEqual(['Ich', 'Wir', 'Die Welt', 'Das Fundament'])
+  })
+
   it('finds a value by slug and rejects unknown slugs', () => {
     expect(findValue('dankbar')?.name).toBe('Dankbar')
     expect(findValue('__proto__')).toBeUndefined()

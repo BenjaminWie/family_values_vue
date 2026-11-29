@@ -9,6 +9,10 @@ import { values } from '@/content/values'
     <p class="mt-3 max-w-[30ch] font-serif text-3xl leading-tight md:text-5xl">
       Unsere Werte sind der Kompass für unser gemeinsames Wachstum und ein harmonisches Miteinander.
     </p>
+    <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted md:text-xl">
+      Es beginnt bei uns selbst, wächst im Miteinander und reicht in die Welt. Getragen wird alles
+      von Dankbarkeit.
+    </p>
   </section>
 
   <nav aria-label="Unsere vier Werte">

@@ -13,9 +13,14 @@ defineProps<{
   <RouterLink
     :to="{ name: 'value', params: { slug: value.slug } }"
     :data-tone="value.tone"
-    class="tone-surface group block overflow-hidden px-5 md:px-10"
+    :data-reach="compact ? undefined : value.reach"
+    class="band tone-surface group block overflow-hidden"
     :class="compact ? 'py-6' : 'py-8 md:py-10'"
   >
+    <span v-if="!compact" class="eyebrow mb-4 block md:mb-6">
+      <template v-if="value.reach">{{ value.reach }} · </template>{{ value.stage }}
+      <span class="opacity-80"> — {{ value.lead }}</span>
+    </span>
     <span class="value-word block" :class="{ 'value-word--compact': compact }">
       {{ value.name }}
     </span>
